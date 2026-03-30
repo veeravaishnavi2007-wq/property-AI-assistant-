@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeEstate AI Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Leaflet.js for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <div id="login-container" class="glass-container fade-in">
+        <div class="logo-area">
+            <i class="fa-solid fa-building-user fa-3x"></i>
+            <h1>LuxeEstate</h1>
+            <p>Your 24/7 Premium Property Concierge</p>
+        </div>
+
+        <form id="login-form">
+            <div class="input-group">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <button type="submit" class="cta-button">Get Started</button>
+        </form>
+
+        <form id="otp-form" class="hidden">
+            <p class="instruction">Enter the verification code sent to your device.</p>
+            <div class="input-group">
+                <i class="fa-solid fa-key"></i>
+                <input type="text" id="otp" placeholder="Enter OTP (1234)" required>
+            </div>
+            <button type="submit" class="cta-button">Verify & Enter</button>
+        </form>
+    </div>
+
+    <!-- CHAT + MAP WRAPPER -->
+    <div id="chat-map-wrapper" class="hidden">
+
+        <!-- CHAT SECTION -->
+        <div id="chat-container" class="glass-container">
+            <div class="chat-header">
+                <div class="header-info">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <h2>AI Agent</h2>
+                        <span class="status-dot"></span> Online
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button id="map-toggle-btn" class="icon-btn map-toggle" title="Toggle Property Map">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </button>
+                    <button id="logout-btn" onclick="location.reload()"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </div>
+
+            <div id="chat-box" class="chat-box">
+                <!-- Messages will appear here -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hi, I am property assistant.
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <button id="voice-btn" class="icon-btn" title="Start Voice Chat"><i
+                        class="fa-solid fa-microphone"></i></button>
+                <input type="text" id="user-input" placeholder="Type or speak your inquiry..." autocomplete="off">
+                <button id="speaker-btn" class="icon-btn" title="Read Last Message"><i
+                        class="fa-solid fa-volume-high"></i></button>
+                <button id="send-btn" class="icon-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+            <div id="recording-status" class="recording-status hidden">
+                <span class="pulse-dot"></span> Listening...
+            </div>
+        </div>
+
+        <!-- MAP SECTION -->
+        <div id="map-panel" class="map-panel hidden">
+            <div class="map-panel-header">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span id="map-title">Property Locations</span>
+                <button id="map-close-btn" class="map-close-btn" title="Close Map">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="property-map" class="property-map"></div>
+            <div id="map-legend" class="map-legend">
+                <span class="map-legend-dot"></span> Properties found
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

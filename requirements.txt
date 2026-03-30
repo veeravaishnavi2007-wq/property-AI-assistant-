@@ -1,0 +1,14 @@
+flask
+flask-sqlalchemy
+flask-cors
+textblob
+fuzzywuzzy
+python-Levenshtein
+supabase
+python-dotenv
+asgiref
+langdetect
+deep-translator
+openai
+google-generativeai
+groq
